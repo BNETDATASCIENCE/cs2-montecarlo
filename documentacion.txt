@@ -1,0 +1,36 @@
+La idea del proyecto nace de querer simular cosas dentro del area de los E-Sports y juegos relacionados como Counter Strike 2.
+
+
+Se han probado y descartado las siguientes variables calculadas:
+
+-Winrate con decaimiento en una ventana de 90 dias.
+se le da un porcentaje de winrate a x equipo, con mas peso si es reciente, y menos peso si es antiguo.
+ya que los equipos rotan sus jugadores y no podemos depender de esa metrica.
+Luego de probar sus resultados, se descarto porque mide o explica lo mismo que explica un calculo de ELO.
+
+-Frecuencia de ganar el primer match:
+se calculo un porcentaje de frecuencia en que un equipo gana el primer match. 79% de los equipos que ganan el primer match ganan la serie.
+en todos los Tiers de CS2 (eso fue calculado tambien), sin embargo, a la larga, explica lo mismo que explica el ELO.
+
+-Sumar mas puntos a ELO si el equipo gano 2-0:
+Al ser una victoria mas aplastante, se quiso probar con sumarle puntos extra por ganar 2-0 en lugar de 2-1.
+A la larga, el ELO explicaba lo mismo, ya que ganar 2-0 o ganar 2-1 sube el ELO al ser una victoria.
+Ademas, no contamos con el resultado de cada match ("xx - yy" Match 1), asi que no sabemos si el 2-1 fue reñido o superior de un lado.
+No esta descartada, pero faltan datos.
+
+-Quimica de jugadores:
+Se intento pero faltan datos, con los roosters de jugadores solo se les podia calcular cuanto tiempo jugaron juntos. Y a la larga, esa informacion de eficiencia la explica el mismo elo de Equipo y de Jugador individual.
+
+-Desvio estandar en jugadores don distinto ELO: mejor o peor?:
+Tener un jugador estrella vs tener 5 jugadores iguales en ELO, se hizo el calculo del desvio estandar.
+las metricas fueron
+disp_jug_b    -0.084
+disp_jug_a     0.001
+practicamente la dispersion no explicaba absolutamente nada de los resultados, no parece ser una variable que defina nada.
+
+12/07/26:
+Actualmente el proyecto se encuentra en una fase de tope donde añadir diversas variables o probar otros modelos no parece que mejoren sustancialmente las predicciones. El paso final para concluirlo es desarrollar un script que pueda hacer una simulacion de montecarlo con los valores de las predicciones, e intentar predecir un bracket real de una competicion sin que esa competicion este en el dataset, en este caso seria el torneo "PGL Major Singapore", que empieza el 24 de noviembre y termina el 13 de diciembre. Como se puede ver en el script al inicio de "modelo.ipynb", la informacion del dataset de Valve llega hasta el 2026-11-01, asi que no hay manera de que se filtren datos para esa competencia.
+
+12/08/26:
+El analisis de montecarlo fue codeado como una secuencia de funciones, se le ingresa un bracket, corre n vueltas y da un porcentaje de quien gano mas veces n torneos simulados. Tiene fuertes limitaciones, como que por ejemplo hay finales que son Best Of 5, o que el programa falla si el bracket no usa multiplos de 4 (si fuese un bracket de 6, pasan 2 equipos a la final y 1 queda sin rival, el programa se frena). Pero para un proyecto personal cumple y se puede usar en varios aspectos distintos.
+
