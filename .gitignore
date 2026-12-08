@@ -1,0 +1,7 @@
+pandascore_token.txt
+paginas_pandascore/
+datos/
+counter-strike_regional_standings/
+__pycache__/
+.ipynb_checkpoints/
+.env
